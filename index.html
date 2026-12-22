@@ -32,6 +32,7 @@ output{font-weight:700}#code{font-size:30px;letter-spacing:.04em;white-space:now
 .ring .mid{left:50%;top:50%;width:27%}.ring .mid .pic{border:4px solid var(--ink)}.ring .mid b{display:block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 2px;font-size:clamp(10px,2.2vw,16px);margin-top:-8%;position:relative}
 .legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700}.legend b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;margin-right:8px}#rmap .face{font-size:14px;line-height:1.35}#rmap .faces{align-items:start;grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}#rmap .face b{display:block;margin-top:4px}.vs .tiles.sm b{width:min(28px,7vw);height:min(28px,7vw)}#sheet .mk{display:block;margin:20px auto 0}
 /* 楽しい画面 */
+header button.link{font-size:15px;color:#174ea6;min-height:44px;padding:4px 0}
 :root{--round:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Noto Sans CJK JP",Meiryo,sans-serif}
 h1,h2,h3,button,.btn,.lead{font-family:var(--round)}body{overflow-x:hidden}
 button,.btn{border-radius:14px;touch-action:manipulation}.pri{background:#17213d;border-color:#17213d;box-shadow:0 4px 0 #6f7fae}.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #6f7fae}.pri:disabled{background:#66718c;border-color:#66718c;box-shadow:none;cursor:default}.big{font-size:21px;min-height:64px;padding:12px 32px;border-radius:20px}.link{box-shadow:none;border-radius:4px}
@@ -59,7 +60,7 @@ button,.btn{border-radius:14px;touch-action:manipulation}.pri{background:#17213d
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 @media print{header,footer,button{display:none}}
 </style></head><body>
-<header><a href="./" id="home">はじめの画面</a><a href="#zukan">16キャラ図鑑</a></header><main id="main"></main>
+<header><button id="home" class="link">はじめの画面</button><button id="zuk" class="link">16キャラ図鑑</button></header><main id="main"></main>
 <footer>授業用に自作した診断です。MBTI®の公式検査ではなく、公式団体とは関係ありません。</footer>
 <script>// 質問：[軸, 向き(その文字に近づく), 文]
 const Q_RAW = {
@@ -203,11 +204,10 @@ const tiles=(t,sm)=>`<span class="tiles${sm?" sm":""}" aria-label="${t}">${AXES.
 function show(html,focus){const dg=$("#sheet");if(dg&&dg.open&&focus!==false)dg.close();main.innerHTML=html;scrollTo(0,0);const h=main.querySelector("h1");if(h&&focus!==false){h.tabIndex=-1;h.focus({preventScroll:true});}}
 const range=n=>Array.from({length:n},(_,i)=>i+1);
 
-function home(){if(location.hash)history.pushState(0,"",location.pathname+location.search);start();}
-function route(e){
-  if(location.hash==="#zukan")return zukan();
-  e&&st.i>=40&&st.open?result():start();   // 図鑑から戻ったときは結果へ
-}
+// 画面の移動はリンク(#)を使わない。Teamsなどの枠の中ではリンクや履歴が止められることがあるため
+const draw=v=>v==="zukan"?zukan():v==="result"?result():start();
+function go(v){try{history.pushState({v},"");}catch(e){}draw(v);}
+addEventListener("popstate",e=>draw(e.state&&e.state.v||(location.hash==="#zukan"?"zukan":st.i>=40&&st.open?"result":"home")));
 
 const pic=(t,c="",alt="")=>`<img class="pic ${c}" src="${PICS[t][0]}" alt="${alt}" style="background:${PICS[t][1]}" draggable="false">`;
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -226,7 +226,7 @@ function start(){
   <li><b>人を決めつけないよ</b>結果は目安です。からかうためには使いません。</li></ol></section>`);
   $("#pad").onclick=e=>{const b=e.target.closest("button");if(!b)return;no=+b.dataset.no;$("#pad").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const g=$("#go");g.disabled=false;g.textContent=no+"番でスタート";};
   $("#go").onclick=()=>{if(!no)return;center=null;st={no,i:0,ans:[],ties:{}};save();quiz();};
-  if(mid){$("#cont").onclick=resume;$("#del").onclick=()=>{if(confirm("この端末に残っている答えと結果を消しますか？")){store.del("me");st={no:null,i:0,ans:[],ties:{}};center=null;start();}};}
+  if(mid){$("#cont").onclick=resume;$("#del").onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent="本当に消す";return;}store.del("me");st={no:null,i:0,ans:[],ties:{}};center=null;start();};}
 }
 function resume(){if(st.i<40)return quiz();const r=score(st.ans,st.ties);if(r.tied.length)return tie(r.tied[0]);st.open?result():reveal();}
 
@@ -275,7 +275,7 @@ const axisRows=(t,s)=>AXES.map((a,i)=>{const p=50-s[a.k]/20*50;
 function result(){
   const r=score(st.ans,st.ties),t=r.type,d=TYPES[t];
   show(`<section class="res" style="background:${PICS[t][1]}"><div class="resin">${pic(t,"xl pop",d.n+"のキャラクター")}<div><p class="who">${st.no}番のきみは</p><h1>${d.n}</h1>${tiles(t)}<p class="lead">${d.c}</p></div></div></section>
-  <section class="panel sendp"><h2>友達との相性を見よう</h2><p>友達に「何のキャラだった？」と聞いてみよう。</p><a class="btn pri big" href="#zukan">相性の相関図を見る</a></section>
+  <section class="panel sendp"><h2>友達との相性を見よう</h2><p>友達に「何のキャラだった？」と聞いてみよう。</p><button id="tozu" class="pri big">相性の相関図を見る</button></section>
   <section><h2>長所</h2><ul class="good">${d.g.map(x=>`<li><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join("")}</ul></section>
   <section><h2>短所（気をつけたいこと）</h2><p>短所は、長所の裏返し。コツを知れば大丈夫。</p><ul class="care">${d.w.map(x=>`<li><h3>${x[0]}</h3><p>${x[1]}。</p><p class="try"><b>こうしてみよう</b>${x[2]}</p></li>`).join("")}</ul></section>
   <section class="role"><h2>班で力を出せる場面</h2><p>${d.r}</p></section>
@@ -283,7 +283,7 @@ function result(){
   <section><h2>自分で考えてみよう</h2><ul><li>「自分に合っている」と思ったところは？</li><li>「少し違う」と思ったところは？ 本当の自分はどんな人？</li></ul>
   <p class="note">この結果は、正式な心理検査ではありません。あなたのすべてを表すものでも、ずっと変わらないものでもありません。</p>
   <div class="row"><button id="again" class="link">はじめの画面にもどる</button></div></section>`);
-  $("#again").onclick=start;
+  $("#again").onclick=()=>go("home");$("#tozu").onclick=()=>go("zukan");
 }
 
 /* 4 図鑑と相関図 */
@@ -315,7 +315,7 @@ function zukan(){
   <section><h2>16キャラの紹介</h2><p>キャラを押すと、長所・短所が見られるよ。</p><div class="zu">${ORDER.map(t=>`<button data-t="${t}">${pic(t)}<b>${TYPES[t].n}</b><small>${t}</small></button>`).join("")}</div></section>
   <button id="bk" class="sec">${mine?"自分の結果にもどる":"はじめの画面にもどる"}</button>`);
   main.querySelectorAll(".zu button").forEach(b=>b.onclick=()=>typeSheet(b.dataset.t));
-  $("#bk").onclick=()=>{if(!mine)return home();history.pushState(0,"",location.pathname+location.search);result();};
+  $("#bk").onclick=()=>go(mine?"result":"home");
   drawMap(mine);
 }
 function drawMap(mine){
@@ -336,6 +336,6 @@ function drawMap(mine){
 }
 /* 5 電波がなくても開けるようにする */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
-$("#home").onclick=e=>{e.preventDefault();home();};
-addEventListener("hashchange",route);addEventListener("popstate",e=>{if(!location.hash)route(e);});route();
+$("#home").onclick=()=>go("home");$("#zuk").onclick=()=>go("zukan");
+draw(location.hash==="#zukan"?"zukan":"home");
 </script></body></html>
