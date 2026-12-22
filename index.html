@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="16タイプ診断"><meta name="theme-color" content="#ffd84d"><meta property="og:title" content="16タイプ性格診断"><meta property="og:description" content="きみに似ているのは、どのキャラ？ 40問・約10分"><meta property="og:image" content="https://guppi1009.github.io/type16-shindan/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>16タイプ性格診断</title><style>:root{--ink:#17213d;--sub:#4b5670;--bg:#fff;--soft:#eef3fa;--rule:#c9d3e3;--x0:#c2410c;--x1:#0b7a53;--x2:#1d5fc4;--x3:#a92b78}
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="16タイプ診断"><meta name="theme-color" content="#ffd84d"><meta property="og:title" content="16タイプ性格診断"><meta property="og:description" content="きみに似ているのは、どのキャラ？ 40問・約10分"><meta property="og:image" content="https://guppi1009.github.io/type16-shindan/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>16タイプ性格診断</title><style>:root{--ink:#17213d;--sub:#4b5670;--bg:#fff;--soft:#eef3fa;--rule:#c9d3e3;--x0:#c2410c;--x1:#0b7a53;--x2:#1d5fc4;--x3:#a92b78}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif;overflow-wrap:anywhere}
 header,footer,main{max-width:860px;margin:auto;padding:0 20px}header{display:flex;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:14px}
 a{color:#174ea6}footer{font-size:13px;color:var(--sub);padding-top:20px;padding-bottom:36px}
@@ -31,8 +31,6 @@ output{font-weight:700}#code{font-size:30px;letter-spacing:.04em;white-space:now
 .ring button{position:absolute;width:12%;padding:0;border:0;min-height:0;background:none;transform:translate(-50%,-50%);line-height:1.2}.ring button .pic{border:3px solid var(--g);border-radius:50%}.ring small{display:block;font-size:clamp(10px,1.9vw,14px);background:#fff;border-radius:6px}.ring i{position:absolute;right:-8%;top:0;width:36%;aspect-ratio:1;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-size:clamp(11px,2.6vw,20px);display:grid;place-items:center}
 .ring .mid{left:50%;top:50%;width:27%}.ring .mid .pic{border:4px solid var(--ink)}.ring .mid b{display:block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 2px;font-size:clamp(10px,2.2vw,16px);margin-top:-8%;position:relative}
 .legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700}.legend b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;margin-right:8px}#rmap .face{font-size:14px;line-height:1.35}#rmap .faces{align-items:start;grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}#rmap .face b{display:block;margin-top:4px}.vs .tiles.sm b{width:min(28px,7vw);height:min(28px,7vw)}#sheet .mk{display:block;margin:20px auto 0}
-.inst{display:flex;gap:22px;align-items:center;background:var(--soft);border-radius:22px;padding:20px 22px}.inst img{width:96px;border-radius:22px}.inst ol{margin:0}
-@media(max-width:640px){.inst{align-items:flex-start;gap:14px;padding:18px 16px}.inst img{width:64px;border-radius:15px}}
 /* 楽しい画面 */
 :root{--round:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Noto Sans CJK JP",Meiryo,sans-serif}
 h1,h2,h3,button,.btn,.lead{font-family:var(--round)}body{overflow-x:hidden}
@@ -225,12 +223,10 @@ function start(){
   <li><b>正解はないよ</b>よいタイプも、悪いタイプもありません。</li>
   <li><b>ふだんの自分で答えよう</b>「なりたい自分」ではなく、今の自分で。</li>
   <li><b>結果はどこにも送られないよ</b>友達に教えるかどうかは、自分で決めよう。</li>
-  <li><b>人を決めつけないよ</b>結果は目安です。からかうためには使いません。</li></ol></section>
-  <section id="inst"></section>`);
+  <li><b>人を決めつけないよ</b>結果は目安です。からかうためには使いません。</li></ol></section>`);
   $("#pad").onclick=e=>{const b=e.target.closest("button");if(!b)return;no=+b.dataset.no;$("#pad").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const g=$("#go");g.disabled=false;g.textContent=no+"番でスタート";};
   $("#go").onclick=()=>{if(!no)return;center=null;st={no,i:0,ans:[],ties:{}};save();quiz();};
   if(mid){$("#cont").onclick=resume;$("#del").onclick=()=>{if(confirm("この端末に残っている答えと結果を消しますか？")){store.del("me");st={no:null,i:0,ans:[],ties:{}};center=null;start();}};}
-  installBox();
 }
 function resume(){if(st.i<40)return quiz();const r=score(st.ans,st.ties);if(r.tied.length)return tie(r.tied[0]);st.open?result():reveal();}
 
@@ -338,17 +334,7 @@ function drawMap(mine){
   $("#rmap").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t;sheet(detail(c,t)+`<button class="sec mk">${TYPES[t].n}を真ん中にする</button>`);
     $("#sheet .mk").onclick=()=>{center=t;$("#sheet").close();drawMap(mine);$("#rmap").scrollIntoView();};});
 }
-/* 5 アプリとして入れる */
-let askInstall=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();askInstall=e;installBox();});
-addEventListener("appinstalled",()=>{askInstall=null;const b=$("#inst");if(b)b.innerHTML="";});
-function installBox(){
-  const box=$("#inst");if(!box||!/^https/.test(location.protocol)||matchMedia("(display-mode:standalone)").matches||navigator.standalone)return;
-  const ios=/iPad|iPhone/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-  if(!ios&&!askInstall){box.innerHTML="";return;}
-  box.innerHTML=`<div class="inst"><img src="icon-192.png" alt=""><div><h2>アプリとして入れる</h2>${ios?`<ol><li>Teamsから開いた人は、Safariで開き直す</li><li>共有ボタン（四角から上向きの矢印）を押す</li><li>「ホーム画面に追加」を押す</li></ol>`:`<p>ホーム画面やアプリ一覧から、すぐ開けるようになります。</p><button id="ins" class="pri">アプリを入れる</button>`}</div></div>`;
-  if($("#ins"))$("#ins").onclick=async()=>{const a=askInstall;askInstall=null;await a.prompt();installBox();};
-}
+/* 5 電波がなくても開けるようにする */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
 $("#home").onclick=e=>{e.preventDefault();home();};
 addEventListener("hashchange",route);addEventListener("popstate",e=>{if(!location.hash)route(e);});route();
